@@ -1,0 +1,27 @@
+# ── Build output ────────────────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+
+# ── Private config (contains DB credentials) ────────────────────
+src/main/resources/application-local.properties
+
+# ── IDE files ────────────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/
+.eclipse/
+*.project
+*.classpath
+
+# ── OS files ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Logs ─────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Maven wrapper cache ───────────────────────────────────────────
+.mvn/

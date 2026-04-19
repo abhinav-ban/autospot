@@ -1,0 +1,28 @@
+/* Logo Image Styles - Purple Theme Integration */
+
+.logo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  filter: drop-shadow(0 0 20px rgba(163,113,247,.6));
+  transition: filter .3s, transform .3s;
+}
+
+.logo-img:hover {
+  filter: drop-shadow(0 0 32px rgba(163,113,247,.9));
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-img {
+    transition: filter .2s !important;
+    transform: none !important;
+  }
+}
+
+/* Specific logo container adjustments */
+.login-car-logo .logo-img { width: 110px; }
+.landing-nav-logo .logo-img, .choice-brand-icon .logo-img, .sidebar-brand-icon .logo-img { width: 24px; margin: 2px auto; }
+

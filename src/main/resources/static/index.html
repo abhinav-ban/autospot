@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoSpot — Smart Parking Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<!-- ── Loader ───────────────────────────────────────────────────── -->
+<div class="loader-overlay" id="loader">
+  <div class="spinner"></div>
+  <div class="loader-label" id="loaderText">Processing</div>
+</div>
+
+<!-- ── Toasts ───────────────────────────────────────────────────── -->
+<div class="toast-container" id="toastContainer"></div>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     SCREEN 0 — LANDING PAGE
+════════════════════════════════════════════════════════════════ -->
+<div class="screen active" id="screen-landing">
+
+  <!-- Navbar -->
+  <nav class="landing-nav">
+    <div class="landing-nav-brand">
+      <div class="landing-nav-logo">
+        <!-- Car icon in nav -->
+        <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+      </div>
+      <span class="landing-nav-name">AutoSpot</span>
+    </div>
+    <div class="landing-nav-links">
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="landing-nav-right">
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme"></button>
+      <button class="btn btn-outline btn-sm" onclick="goTo('screen-login')">Sign In</button>
+      <button class="btn btn-primary btn-sm" onclick="goTo('screen-login')">Get Started</button>
+    </div>
+  </nav>
+
+  <!-- Hero section -->
+  <section class="landing-hero">
+    <div class="landing-eyebrow">
+      <span></span>
+      Next-Generation Parking System
+    </div>
+
+    <h1 class="landing-h1">
+      Smart Parking,<br><span class="purple">Effortlessly Managed</span>
+    </h1>
+
+    <p class="landing-sub">
+      AutoSpot gives your facility real-time slot visibility, automated billing,
+      premium memberships, and a full admin dashboard — all in one place.
+    </p>
+
+    <div class="landing-cta">
+      <button class="btn btn-primary btn-lg" onclick="goTo('screen-login')">
+        Start Parking
+      </button>
+      <button class="btn btn-secondary btn-lg" onclick="goTo('screen-login')">
+        Admin Login
+      </button>
+    </div>
+
+    <!-- Floating car SVG logo (same purple car from provided image) -->
+    <div class="landing-car">
+      <svg viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg">
+        <!-- Glow base -->
+        <ellipse cx="250" cy="305" rx="180" ry="14" fill="rgba(163,113,247,0.3)"/>
+        <!-- Body main -->
+        <path d="M60 200 Q60 170 90 165 L160 130 Q200 105 250 102 Q300 105 340 130 L410 165 Q440 170 440 200 L440 240 Q440 255 425 258 L75 258 Q60 255 60 240 Z"
+              fill="#a371f7"/>
+        <!-- Windshield + roof -->
+        <path d="M155 135 Q200 108 250 106 Q300 108 345 135 L390 170 L110 170 Z"
+              fill="#7c3aed"/>
+        <!-- Windshield glass -->
+        <path d="M165 138 Q210 114 250 112 Q290 114 335 138 L370 168 L130 168 Z"
+              fill="rgba(30,20,60,0.6)" stroke="rgba(163,113,247,0.4)" stroke-width="1.5"/>
+        <!-- Roof panel line -->
+        <line x1="130" y1="140" x2="130" y2="168" stroke="rgba(163,113,247,0.3)" stroke-width="1"/>
+        <line x1="370" y1="140" x2="370" y2="168" stroke="rgba(163,113,247,0.3)" stroke-width="1"/>
+        <!-- Hood -->
+        <path d="M60 200 L90 165 L160 130 L160 200 Z" fill="#8b5cf6"/>
+        <path d="M440 200 L410 165 L340 130 L340 200 Z" fill="#8b5cf6"/>
+        <!-- Grille area -->
+        <rect x="75" y="218" width="90" height="30" rx="8" fill="rgba(30,15,60,0.7)" stroke="rgba(163,113,247,0.5)" stroke-width="1.5"/>
+        <rect x="335" y="218" width="90" height="30" rx="8" fill="rgba(30,15,60,0.7)" stroke="rgba(163,113,247,0.5)" stroke-width="1.5"/>
+        <!-- Grille lines left -->
+        <line x1="95" y1="222" x2="95" y2="244" stroke="rgba(163,113,247,0.5)" stroke-width="1.5"/>
+        <line x1="108" y1="222" x2="108" y2="244" stroke="rgba(163,113,247,0.5)" stroke-width="1.5"/>
+        <line x1="121" y1="222" x2="121" y2="244" stroke="rgba(163,113,247,0.5)" stroke-width="1.5"/>
+        <line x1="134" y1="222" x2="134" y2="244" stroke="rgba(163,113,247,0.5)" stroke-width="1.5"/>
+        <line x1="147" y1="222" x2="147" y2="244" stroke="rgba(163,113,247,0.5)" stroke-width="1.5"/>
+        <!-- Grille lines right -->
+        <line x1="353" y1="222" x2="353" y2="244" stroke="rgba(163,113,247,0.5)" stroke-width="1.5"/>
+        <line x1="366" y1="222" x2="366" y2="244" stroke="rgba(163,113,247,0.5)" stroke-width="1.5"/>
+        <line x1="379" y1="222" x2="379" y2="244" stroke="rgba(163,113,247,0.5)" stroke-width="1.5"/>
+        <line x1="392" y1="222" x2="392" y2="244" stroke="rgba(163,113,247,0.5)" stroke-width="1.5"/>
+        <line x1="405" y1="222" x2="405" y2="244" stroke="rgba(163,113,247,0.5)" stroke-width="1.5"/>
+        <!-- Headlights -->
+        <ellipse cx="100" cy="195" rx="28" ry="14" fill="rgba(255,240,200,0.9)" filter="url(#glow)"/>
+        <ellipse cx="400" cy="195" rx="28" ry="14" fill="rgba(255,240,200,0.9)"/>
+        <!-- Headlight inner glow -->
+        <ellipse cx="100" cy="195" rx="18" ry="9" fill="rgba(255,255,220,0.95)"/>
+        <ellipse cx="400" cy="195" rx="18" ry="9" fill="rgba(255,255,220,0.95)"/>
+        <!-- Door line -->
+        <line x1="168" y1="168" x2="168" y2="255" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+        <line x1="332" y1="168" x2="332" y2="255" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+        <line x1="250" y1="168" x2="250" y2="255" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+        <!-- Door handle left -->
+        <rect x="185" y="210" width="28" height="6" rx="3" fill="rgba(255,255,255,0.25)"/>
+        <!-- Door handle right -->
+        <rect x="287" y="210" width="28" height="6" rx="3" fill="rgba(255,255,255,0.25)"/>
+        <!-- Side mirror left -->
+        <path d="M90 168 L72 162 L72 176 L90 174 Z" fill="#7c3aed"/>
+        <!-- Side mirror right -->
+        <path d="M410 168 L428 162 L428 176 L410 174 Z" fill="#7c3aed"/>
+        <!-- Wheel wells -->
+        <ellipse cx="148" cy="258" rx="54" ry="10" fill="rgba(30,15,60,0.6)"/>
+        <ellipse cx="352" cy="258" rx="54" ry="10" fill="rgba(30,15,60,0.6)"/>
+        <!-- Wheels -->
+        <circle cx="148" cy="262" r="46" fill="#0d0d12"/>
+        <circle cx="148" cy="262" r="38" fill="#1a1a28"/>
+        <circle cx="148" cy="262" r="28" fill="#0d0d12" stroke="rgba(163,113,247,0.5)" stroke-width="2"/>
+        <circle cx="148" cy="262" r="14" fill="#a371f7" opacity="0.7"/>
+        <circle cx="352" cy="262" r="46" fill="#0d0d12"/>
+        <circle cx="352" cy="262" r="38" fill="#1a1a28"/>
+        <circle cx="352" cy="262" r="28" fill="#0d0d12" stroke="rgba(163,113,247,0.5)" stroke-width="2"/>
+        <circle cx="352" cy="262" r="14" fill="#a371f7" opacity="0.7"/>
+        <!-- Tyre spokes left -->
+        <line x1="148" y1="238" x2="148" y2="250" stroke="rgba(163,113,247,0.7)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="148" y1="274" x2="148" y2="286" stroke="rgba(163,113,247,0.7)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="128" y1="262" x2="140" y2="262" stroke="rgba(163,113,247,0.7)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="156" y1="262" x2="168" y2="262" stroke="rgba(163,113,247,0.7)" stroke-width="3" stroke-linecap="round"/>
+        <!-- Tyre spokes right -->
+        <line x1="352" y1="238" x2="352" y2="250" stroke="rgba(163,113,247,0.7)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="352" y1="274" x2="352" y2="286" stroke="rgba(163,113,247,0.7)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="332" y1="262" x2="344" y2="262" stroke="rgba(163,113,247,0.7)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="360" y1="262" x2="372" y2="262" stroke="rgba(163,113,247,0.7)" stroke-width="3" stroke-linecap="round"/>
+        <!-- Body highlight -->
+        <path d="M110 172 Q250 155 390 172" stroke="rgba(255,255,255,0.18)" stroke-width="2" fill="none"/>
+        <!-- Spoiler hint -->
+        <rect x="200" y="100" width="100" height="8" rx="4" fill="#6d28d9" opacity="0.8"/>
+        <defs>
+          <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Features section -->
+  <div id="features"></div>
+  <div class="landing-features">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <div class="feature-title">Real-Time Availability</div>
+      <div class="feature-desc">Live parking map showing every slot status instantly. No more guessing or circling the lot.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+      </div>
+      <div class="feature-title">Automated Billing</div>
+      <div class="feature-desc">Fare calculation with minimum charges, saved-user discounts, and premium rates applied automatically.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l5 2.18V11c0 3.5-2.33 6.79-5 7.93C9.33 17.79 7 14.5 7 11V7.18L12 5z"/></svg>
+      </div>
+      <div class="feature-title">Premium Memberships</div>
+      <div class="feature-desc">Offer tiered membership plans. Premium members get priority slots and dedicated pricing.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+      </div>
+      <div class="feature-title">Sales Analytics</div>
+      <div class="feature-desc">Daily revenue charts, session counts, and revenue breakdowns — all in the admin dashboard.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+      </div>
+      <div class="feature-title">Official Receipts</div>
+      <div class="feature-desc">Printable, computer-generated receipts with receipt numbers, timing, and full fare breakdown.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+      </div>
+      <div class="feature-title">Admin Dashboard</div>
+      <div class="feature-desc">Full control over users, sessions, slot config, admin accounts, and system parameters.</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <div>AutoSpot v2.0 &mdash; Professional Parking Management</div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <button class="theme-toggle" onclick="toggleTheme()"></button>
+      <span>Dark / Light</span>
+    </div>
+    <div>Built with Spring Boot &amp; Vanilla JS</div>
+  </footer>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     SCREEN 1 — LOGIN  (matches provided screenshot)
+════════════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-login">
+  <div class="login-card">
+
+    <!-- Car logo + theme toggle -->
+    <div class="login-top-row">
+      <!-- Purple car logo (silhouette matching provided image) -->
+      <div class="login-car-logo">
+        <svg viewBox="0 0 260 160" xmlns="http://www.w3.org/2000/svg" width="110">
+          <!-- Shadow -->
+          <ellipse cx="130" cy="152" rx="110" ry="8" fill="rgba(163,113,247,0.25)"/>
+          <!-- Body -->
+          <path d="M18 100 Q18 78 38 74 L84 50 Q108 34 130 32 Q152 34 176 50 L222 74 Q242 78 242 100 L242 128 Q242 138 232 140 L28 140 Q18 138 18 128 Z"
+                fill="#a371f7"/>
+          <!-- Roof/windshield dark zone -->
+          <path d="M82 52 Q108 36 130 34 Q152 36 178 52 L210 82 L50 82 Z"
+                fill="#7c3aed"/>
+          <!-- Glass -->
+          <path d="M88 55 Q112 40 130 38 Q148 40 172 55 L198 80 L62 80 Z"
+                fill="rgba(20,10,40,0.65)" stroke="rgba(163,113,247,0.4)" stroke-width="1"/>
+          <!-- Hood sides -->
+          <path d="M18 100 L38 74 L84 50 L84 100 Z" fill="#8b5cf6"/>
+          <path d="M242 100 L222 74 L176 50 L176 100 Z" fill="#8b5cf6"/>
+          <!-- Front lights -->
+          <ellipse cx="40" cy="100" rx="18" ry="9" fill="rgba(255,245,180,0.95)"/>
+          <ellipse cx="40" cy="100" rx="11" ry="5.5" fill="#fffde7"/>
+          <ellipse cx="220" cy="100" rx="18" ry="9" fill="rgba(255,245,180,0.95)"/>
+          <ellipse cx="220" cy="100" rx="11" ry="5.5" fill="#fffde7"/>
+          <!-- Door line -->
+          <line x1="88" y1="82" x2="88" y2="138" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+          <line x1="172" y1="82" x2="172" y2="138" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+          <line x1="130" y1="82" x2="130" y2="138" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <!-- Mirror left -->
+          <path d="M38 82 L24 77 L24 88 L38 87 Z" fill="#7c3aed"/>
+          <!-- Mirror right -->
+          <path d="M222 82 L236 77 L236 88 L222 87 Z" fill="#7c3aed"/>
+          <!-- Body highlight -->
+          <path d="M52 84 Q130 72 208 84" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" fill="none"/>
+          <!-- Wheels -->
+          <circle cx="82" cy="140" r="26" fill="#0d0d12"/>
+          <circle cx="82" cy="140" r="21" fill="#1a1a28"/>
+          <circle cx="82" cy="140" r="14" fill="#0d0d12" stroke="rgba(163,113,247,0.5)" stroke-width="1.5"/>
+          <circle cx="82" cy="140" r="7" fill="#a371f7" opacity="0.7"/>
+          <circle cx="178" cy="140" r="26" fill="#0d0d12"/>
+          <circle cx="178" cy="140" r="21" fill="#1a1a28"/>
+          <circle cx="178" cy="140" r="14" fill="#0d0d12" stroke="rgba(163,113,247,0.5)" stroke-width="1.5"/>
+          <circle cx="178" cy="140" r="7" fill="#a371f7" opacity="0.7"/>
+          <!-- Wheel spokes -->
+          <line x1="82" y1="128" x2="82" y2="135" stroke="rgba(163,113,247,0.8)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="82" y1="145" x2="82" y2="152" stroke="rgba(163,113,247,0.8)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="70" y1="140" x2="77" y2="140" stroke="rgba(163,113,247,0.8)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="87" y1="140" x2="94" y2="140" stroke="rgba(163,113,247,0.8)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="178" y1="128" x2="178" y2="135" stroke="rgba(163,113,247,0.8)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="178" y1="145" x2="178" y2="152" stroke="rgba(163,113,247,0.8)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="166" y1="140" x2="173" y2="140" stroke="rgba(163,113,247,0.8)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="183" y1="140" x2="190" y2="140" stroke="rgba(163,113,247,0.8)" stroke-width="2" stroke-linecap="round"/>
+          <!-- Spoiler -->
+          <rect x="100" y="30" width="60" height="5" rx="2.5" fill="#6d28d9" opacity="0.9"/>
+        </svg>
+      </div>
+      <!-- Theme toggle top-right of card -->
+      <div class="login-theme-row">
+        <span class="theme-toggle-label" style="font-size:11px;">Dark</span>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme"></button>
+      </div>
+    </div>
+
+    <div class="login-header">
+      <h2>Welcome back</h2>
+      <p>Sign in to access the parking management system</p>
+    </div>
+
+    <div class="tab-group" id="loginTabs">
+      <button class="active" onclick="setTab('user', this)">Vehicle Owner</button>
+      <button onclick="setTab('admin', this)">Administrator</button>
+    </div>
+
+    <!-- User fields -->
+    <div id="userFields">
+      <div class="info-notice">Enter your vehicle registration number to access parking services.</div>
+      <div class="form-group">
+        <label class="form-label">Vehicle Registration</label>
+        <input class="form-input" id="loginCarNo" placeholder="e.g. RJ14CA1234" oninput="this.value=this.value.toUpperCase()">
+      </div>
+      <button class="btn btn-primary btn-full btn-lg" onclick="userLogin()">Continue</button>
+    </div>
+
+    <!-- Admin fields -->
+    <div id="adminFields" style="display:none;">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input class="form-input" id="adminUser" placeholder="Enter username" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" id="adminPass" type="password" placeholder="Enter password" autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary btn-full btn-lg" onclick="adminLogin()">Sign In</button>
+    </div>
+
+    <div class="login-footer-text">
+      AutoSpot v2.0 &nbsp;&middot;&nbsp; Secure Parking Management
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     SCREEN 2 — USER CHOICE
+════════════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-choice">
+  <div style="position:fixed;top:16px;right:20px;display:flex;align-items:center;gap:8px;z-index:10;">
+    <span class="theme-toggle-label" style="font-size:11px;color:var(--text-secondary);"></span>
+    <button class="theme-toggle" onclick="toggleTheme()"></button>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:center;flex:1;padding:24px;">
+    <div class="choice-wrapper">
+      <div class="choice-header-bar">
+        <div class="choice-brand">
+          <div class="choice-brand-icon">
+            <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+          </div>
+          <span class="choice-brand-name">AutoSpot</span>
+        </div>
+      </div>
+      <div class="choice-greeting">
+        <h2 id="choiceTitle">How can we help?</h2>
+        <p id="choiceSub">Select a service below to continue</p>
+      </div>
+      <div class="choice-options">
+        <button class="choice-option" onclick="goTo('screen-park');resetParkFlow()">
+          <div class="choice-option-icon"><svg viewBox="0 0 24 24"><path d="M13 3H6v18h4v-6h3c3.31 0 6-2.69 6-6s-2.69-6-6-6zm.2 8H10V7h3.2c1.1 0 2 .9 2 2s-.9 2-2 2z"/></svg></div>
+          <div class="choice-option-text"><h3>Park My Vehicle</h3><p>Register and get a slot assignment</p></div>
+          <span class="choice-option-arrow">&#8250;</span>
+        </button>
+        <button class="choice-option" onclick="goTo('screen-receipt-flow');resetReceiptFlow()">
+          <div class="choice-option-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></div>
+          <div class="choice-option-text"><h3>Checkout and Receipt</h3><p>Calculate fare and generate receipt</p></div>
+          <span class="choice-option-arrow">&#8250;</span>
+        </button>
+        <button class="choice-option" onclick="goTo('screen-map');loadSlotMap()">
+          <div class="choice-option-icon"><svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg></div>
+          <div class="choice-option-text"><h3>View Parking Map</h3><p>Check real-time slot availability</p></div>
+          <span class="choice-option-arrow">&#8250;</span>
+        </button>
+      </div>
+      <button class="choice-back-link" onclick="goTo('screen-login')">Return to login</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     SCREEN 3 — PARK FLOW
+════════════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-park">
+  <div style="display:flex;flex:1;align-items:center;justify-content:center;padding:24px;min-height:100vh;">
+    <div class="flow-wrapper">
+      <div class="flow-topbar">
+        <button class="flow-back" onclick="goTo('screen-choice')">
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          Back
+        </button>
+        <button class="theme-toggle" onclick="toggleTheme()"></button>
+      </div>
+      <div class="flow-card">
+        <div id="parkStep1">
+          <div class="flow-card-title">Park Your Vehicle</div>
+          <div class="flow-card-sub">Select your customer type to proceed</div>
+          <div class="user-type-toggle">
+            <button class="user-type-btn active" id="btnNew" onclick="setParkType('new')">New Customer</button>
+            <button class="user-type-btn" id="btnOld" onclick="setParkType('old')">Returning Customer</button>
+          </div>
+          <div id="newForm">
+            <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" id="pName" placeholder="Enter full name"></div>
+            <div class="form-group"><label class="form-label">Mobile Number</label><input class="form-input" id="pMobile" placeholder="10-digit number" maxlength="10" inputmode="numeric"></div>
+            <div class="form-group"><label class="form-label">Vehicle Registration</label><input class="form-input" id="pCarNo" placeholder="e.g. RJ14CA1234" oninput="this.value=this.value.toUpperCase()"></div>
+            <div class="form-group"><div class="checkbox-group"><input type="checkbox" id="pPremium"><label for="pPremium">Register as <strong>Premium Member</strong> (priority slots, higher rate)</label></div></div>
+            <div class="form-group"><div class="checkbox-group"><input type="checkbox" id="pSaved"><label for="pSaved">Register as <strong>Saved User</strong> (20% discount on checkout)</label></div></div>
+            <button class="btn btn-primary btn-full" onclick="registerAndPark()">Assign Slot</button>
+          </div>
+          <div id="oldForm" style="display:none;">
+            <div class="info-notice">Enter your vehicle number. Saved and premium members receive applicable discounts automatically.</div>
+            <div class="form-group"><label class="form-label">Vehicle Registration</label><input class="form-input" id="pCarNoOld" placeholder="e.g. RJ14CA1234" oninput="this.value=this.value.toUpperCase()"></div>
+            <button class="btn btn-primary btn-full" onclick="returningCheckin()">Check In</button>
+          </div>
+        </div>
+        <div id="parkStep2" style="display:none;">
+          <div class="success-panel">
+            <div class="success-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+            <div style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Slot Assigned</div>
+            <div class="success-slot" id="assignedSlot">--</div>
+            <div class="success-slot-label">Your Parking Slot</div>
+            <div class="success-details" id="parkSuccessInfo"></div>
+            <button class="btn btn-primary btn-full" onclick="goTo('screen-map');loadSlotMap()" style="margin-bottom:10px;">View Parking Map</button>
+            <button class="btn btn-secondary btn-full" onclick="goTo('screen-choice')">Return to Services</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     SCREEN 4 — CHECKOUT / RECEIPT
+════════════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-receipt-flow">
+  <div style="display:flex;flex:1;align-items:center;justify-content:center;padding:24px;min-height:100vh;">
+    <div class="flow-wrapper">
+      <div class="flow-topbar">
+        <button class="flow-back" onclick="goTo('screen-choice')">
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          Back
+        </button>
+        <button class="theme-toggle" onclick="toggleTheme()"></button>
+      </div>
+      <div id="receiptStep1" class="flow-card">
+        <div class="flow-card-title">Checkout</div>
+        <div class="flow-card-sub">Enter your vehicle registration to calculate fare</div>
+        <div class="info-notice">Saved users receive a 20% discount. Premium members are charged at the premium rate.</div>
+        <div class="form-group"><label class="form-label">Vehicle Registration</label><input class="form-input" id="rcCarNo" placeholder="e.g. RJ14CA1234" oninput="this.value=this.value.toUpperCase()"></div>
+        <div class="form-group"><div class="checkbox-group"><input type="checkbox" id="rcMarkSaved"><label for="rcMarkSaved">Register as <strong>Saved User</strong> for this visit (apply 20% discount)</label></div></div>
+        <button class="btn btn-primary btn-full" onclick="doCheckout()">Calculate Fare and Generate Receipt</button>
+      </div>
+      <div id="receiptStep2" style="display:none;">
+        <div id="receiptOutput"></div>
+        <div style="display:flex;gap:10px;margin-top:16px;">
+          <button class="btn btn-primary" style="flex:1;" onclick="window.print()">Print Receipt</button>
+          <button class="btn btn-secondary" style="flex:1;" onclick="resetReceiptFlow()">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     SCREEN 5 — PARKING MAP
+════════════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-map">
+  <div class="map-header">
+    <div class="map-header-left">
+      <button class="btn btn-secondary btn-sm" onclick="confirmBackToLogin()">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        Back
+      </button>
+      <div>
+        <div class="map-title">Parking Map</div>
+        <div class="map-subtitle">AutoSpot Garage &mdash; Real-time availability</div>
+      </div>
+    </div>
+    <div class="map-header-actions">
+      <button class="btn btn-secondary btn-sm" onclick="loadSlotMap()">Refresh</button>
+      <button class="theme-toggle" onclick="toggleTheme()"></button>
+    </div>
+  </div>
+  <div class="map-body">
+    <div class="map-stats-row">
+      <div class="map-stat-pill"><div class="map-stat-dot available"></div><span id="mapFreeCount">--</span> Available</div>
+      <div class="map-stat-pill"><div class="map-stat-dot occupied"></div><span id="mapOccCount">--</span> Occupied</div>
+    </div>
+    <div class="slots-grid" id="slotsGrid">
+      <div style="color:var(--text-secondary);font-size:13px;">Loading slots...</div>
+    </div>
+    <div style="text-align:center;margin-top:8px;">
+      <button class="btn btn-secondary" onclick="goTo('screen-choice')">Return to Services</button>
+      <button class="btn btn-secondary" style="margin-left:10px;" onclick="goTo('screen-login')">Return to Login</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     SCREEN 6 — ADMIN DASHBOARD
+════════════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-admin">
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-brand-icon">
+            <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+          </div>
+          <span class="sidebar-brand-name">AutoSpot</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <div class="nav-item active" onclick="showAdminPage('overview',this)">
+          <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>Dashboard
+        </div>
+        <div class="nav-item" onclick="showAdminPage('sales',this)">
+          <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>Sales Analytics
+        </div>
+        <div class="nav-section-label" style="margin-top:8px;">Management</div>
+        <div class="nav-item" onclick="showAdminPage('users',this)">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>All Users
+        </div>
+        <div class="nav-item" onclick="showAdminPage('premium',this)">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l5 2.18V11c0 3.5-2.33 6.79-5 7.93C9.33 17.79 7 14.5 7 11V7.18L12 5z"/></svg>Premium Members
+          <span class="nav-badge" id="premiumBadge">0</span>
+        </div>
+        <div class="nav-item" onclick="showAdminPage('sessions',this)">
+          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>Parking Sessions
+        </div>
+        <div class="nav-section-label" style="margin-top:8px;">System</div>
+        <div class="nav-item" onclick="showAdminPage('admins',this)">
+          <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>Admin Accounts
+        </div>
+        <div class="nav-item" onclick="showAdminPage('config',this)">
+          <svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>System Config
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar" id="sidebarAvatar">A</div>
+          <div>
+            <div class="sidebar-user-name" id="sidebarUserName">Admin</div>
+            <div class="sidebar-user-role">Administrator</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;margin-top:4px;">
+          <span style="font-size:11px;color:var(--text-muted);">Theme</span>
+          <button class="theme-toggle" onclick="toggleTheme()"></button>
+        </div>
+        <button class="btn btn-secondary btn-sm btn-full" onclick="adminLogout()" style="margin-top:4px;">Sign Out</button>
+      </div>
+    </aside>
+    <div class="main-content">
+      <div class="topbar">
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-sm" onclick="loadAdminDashboard()">Refresh</button>
+        </div>
+      </div>
+      <div class="page-body" id="adminPageBody"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
